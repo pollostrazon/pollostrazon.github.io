@@ -1,0 +1,89 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+// ---------------------------------------------------------------------------
+// Local override (this site only): social icons at the bottom of the about
+// page at half the al_folio_core default size.
+// Gem defaults (_sass/_components.scss): font-size 4rem, img 3.2rem,
+// svg 3.5rem x 4rem (inner image 3.5rem).
+// ---------------------------------------------------------------------------
+.social .contact-icons {
+  font-size: 2rem;
+
+  a {
+    img {
+      width: 1.6rem;
+      height: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    svg {
+      width: 1.75rem;
+      height: 2rem;
+      margin-bottom: 0.25rem;
+
+      image {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Local override (this site only): CV page list styling.
+// al_folio_cv 1.0.2 relies on Bootstrap's .list-group styles, which v1 no
+// longer ships, so CV entries get browser bullets and a 40px indent.
+// Same rules as the upstream fix in al_folio_cv 1.0.3 (commit da20879);
+// remove this block once the site pins al_folio_cv >= 1.0.3.
+// ---------------------------------------------------------------------------
+.cv ul.list-group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv ul.list-group > li.list-group-item {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.cv ul.list-group-flush > li.list-group-item:last-child {
+  border-bottom: 0;
+}
+
+table.table-cv td,
+table.table-cv th {
+  border-top: 0;
+}
